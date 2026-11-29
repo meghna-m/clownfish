@@ -1,230 +1,618 @@
-*{
-  background-color:#41889c ;
-  font-family: "EB Garamond", serif;
-  color: white;
-  margin: 0;
-  padding: 0;
+/* =========================================================
+   RENÉE LOREN
+   Responsive artist website
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   DESIGN TOKENS
+   --------------------------------------------------------- */
+
+   :root {
+    --blue: #41889c;
+    --blue-dark: #1a475a;
+    --blue-deep: #123746;
+
+    --white: #ffffff;
+    --text-dark: #1f1f1f;
+    --text-muted: rgba(255, 255, 255, 0.75);
+
+    --radius: 12px;
+    --content-width: 1180px;
+
+    --section-space: clamp(4rem, 9vw, 8rem);
+    --side-padding: clamp(1rem, 4vw, 3rem);
 }
 
+/* ---------------------------------------------------------
+   RESET
+   --------------------------------------------------------- */
 
-body{
-  background-color:#41889c;
-}
-
-.container{
-  color: white;
-  padding-top: 15px;
-  padding-bottom: 15px;
-}
-
-p {
-  font-size: 1.08em;  /*14px/16=0.875em */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-iframe{
-  border-radius: 11px;
+html {
+    scroll-behavior: smooth;
 }
 
-.row{
-  padding-top: 15px;
-  padding-bottom: 15px;
+body {
+    margin: 0;
+    padding: 0;
+
+    background: var(--blue);
+    color: var(--white);
+
+    font-family: "EB Garamond", serif;
+    font-size: 18px;
+    line-height: 1.55;
+
+    overflow-x: hidden;
 }
 
-.nav-link{
-  color: white;
+img,
+iframe {
+    max-width: 100%;
 }
 
-#title img{
-  width: 350px;
+img {
+    display: block;
 }
 
-#title .row-links{
-  display: flex;
-  justify-content:flex-end;
-  flex-direction: row;
+a {
+    color: inherit;
 }
 
-#title li{
-  list-style-type: none;
-  padding: 4px;
-}
-
-footer a{ 
-  color: white;
-}
-
-#bio .custom-row{
-  display: flex;
-  gap: 24px;
-}
-
-#bio .custom-col-3{
-  padding: 8px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-  display: flex;
-}
-
-.custom-col-3 {
-height: fit-content;
-}
-
-.custom-col-3 a {
-  height: fit-content;
-  background-color: white;
-}
-
-.custom-col-9 .about-me {
-  margin: 0;
-  padding: 0 !important;
-  margin-bottom: 12px !important;
-}
-
-.music-row {
-  display: flex;
-  gap: 24px;
-  flex-direction: row;
-  justify-content: space-evenly;
-}
-
-.music-col {
-  flex: 1;
-}
-
-.contact-col {
-  max-width: 320px;
-  margin: 0 auto;
-}
-
-#bio .custom-col-9{
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-}
-
-#bio p{
-  padding: 16px;
-  text-align:justify;
-  background: white;
-  color: #1f1f1f;
-  border-radius: 8px;
-}
-
-#contactForm .row{
-  border: 1px solid;
-  border: #1a475a;
-  padding: 8px;
-  border-radius: 8px;
-  border-style: solid;
-}
-
-#streaming a{
-  text-decoration: none;
-  color: white;
-}
-
-#contactForm form{
-  background-color: #1a475a;
-}
-
-#contactForm {
-  margin-top: -24px;
-}
-
-#contact {
-  background: #1a475a;
-  padding: 16px;
-  border-radius: 8px;
-}
-#contactForm h1{
-  background: #1a475a;
-}
-::placeholder{
-  color: #1a475a;
-}
-
-input[type="text"] {
-  font-size: large;
-  border: none;
-  border-radius: 4px;
-  border: 2px solid white;
-  color: white;
-  resize: none;
-  margin-bottom: 8px;
-  text-align: center;
-  width: 100%;
-  background: white;
-}
-
+button,
+input,
 textarea {
-  font-size: large;
-  border: none;
-  border-radius: 4px;
-  border: 2px solid white;
-  color: white;
-  resize: none;
-  margin-bottom: 8px;
-  padding: 5px;
-  text-align: center;
-  width: 100%;
-  background: white;
+    font: inherit;
 }
 
-input[type=submit], input[type=image], input[type=reset] {
-  color: white;
-  text-decoration: none;
-  cursor: pointer;
-  font-size: 1.08em;
-  border-radius: 4px;
-  border: 2px solid white;
-  margin-bottom: 15px;
-  padding: 5px;
-  text-align: center;
-  width: 100%;
-  background: #1a475a;
-}
-
-
-#footer img{
-  width: 150px;
-}
-
-footer a:hover{
-  text-decoration: underline;
-}
-
-footer div{
-  padding-bottom: 0px;
-}
-
-/*@media screen and (max-width: 600px) {
-  #footer img{
-    width: 40%
+summary::before {
+    content: attr(data-closed);
   }
+  details[open] summary::before {
+    content: attr(data-open);
+  }
+
+/* ---------------------------------------------------------
+   GLOBAL LAYOUT
+   --------------------------------------------------------- */
+
+.site-wrapper {
+    width: 100%;
+    min-height: 100vh;
 }
 
-@media screen and (min-width: 600px) {
-  #bio img{
-  }
+.section {
+    padding: var(--section-space) var(--side-padding);
 }
 
-@media screen and (min-width: 600px) {
-  #title img{
-    width: 60%
-  }
+.section-inner,
+.footer-inner {
+    width: min(100%, var(--content-width));
+    margin-inline: auto;
 }
 
-@media screen and (max-width: 600px) {
-  #streaming i{
-    font-size: 105%;
-  }
-}*/
+/* ---------------------------------------------------------
+   HERO
+   --------------------------------------------------------- */
+
+.hero {
+    position: relative;
+
+    min-height: min(25vh, 850px);
+    padding: 2rem var(--side-padding) clamp(4rem, 10vw, 7rem);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-socials {
+    position: absolute;
+    top: 2rem;
+    right: var(--side-padding);
+
+    display: flex;
+    gap: 0.75rem;
+}
+
+.hero-socials a {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--white);
+    text-decoration: none;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.hero-socials a:hover {
+    background-color: var(--blue-dark);
+    border-color: var(--white);
+    transform: translateY(-3px);
+}
+
+.hero-socials i {
+    font-size: 1.4rem;
+}
+
+.hero-intro {
+    margin-top: 1.5rem;
+
+    color: var(--text-muted);
+
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------
+   SECTION HEADINGS
+   --------------------------------------------------------- */
+
+.section-heading {
+    gap: 1rem;
+
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    padding-bottom: 0.8rem;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.section-heading span {
+    color: var(--text-muted);
+
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+}
+
+.section-heading h1 {
+    margin: 0;
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.section-heading button {
+position: relative;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* ---------------------------------------------------------
+   BIO
+   --------------------------------------------------------- */
+
+#bio {
+    background-color: var(--white);
+    color: var(--text-dark);
+}
+
+#bio .section-heading {
+    border-color: rgba(26, 71, 90, 0.25);
+}
+
+#bio .section-heading span {
+    color: rgba(26, 71, 90, 0.65);
+}
+
+#bio .section-heading h1{
+    color: var(--blue-dark);
+}
+
+.bio-image {
+    position: sticky;
+    top: 2rem;
+
+    padding: 8px;
+
+    background-color: var(--white);
+    border-radius: var(--radius);
+
+    box-shadow: 0 12px 35px rgba(26, 71, 90, 0.15);
+}
+
+.bio-image img {
+    width: 100%;
+    height: auto;
+
+    border-radius: 7px;
+}
+
+.bio-content {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+
+    background-color: #f7f7f5;
+    border-radius: var(--radius);
+}
+
+.bio-content p {
+    margin: 0 0 1.25rem;
+
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.65;
+}
+
+.bio-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------
+   MUSIC
+   --------------------------------------------------------- */
+
+.section-dark {
+    background-color: var(--blue-dark);
+}
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.music-card {
+    min-width: 0;
+    padding: 0.75rem;
+
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius);
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease;
+}
+
+.music-card:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-4px);
+}
+
+.music-label {
+    padding: 0.4rem 0.25rem 0.7rem;
+
+    color: var(--text-muted);
+
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+}
+
+.music-card iframe {
+    display: block;
+
+    width: 100%;
+    height: 352px;
+
+    border: 0;
+    border-radius: 9px;
+}
+
+.video-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    border-radius: 9px;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------------------------------------------------------
+   CONTACT
+   --------------------------------------------------------- */
+
+.contact-box {
+    width: min(100%, 800px);
+    margin-inline: auto;
+    padding: clamp(1.25rem, 5vw, 3rem);
+
+    background-color: var(--blue-dark);
+    border-radius: var(--radius);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.contact-intro {
+    max-width: 600px;
+    margin-bottom: 2rem;
+
+    color: var(--text-muted);
+}
+
+.contact-intro p {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+form {
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 1.25rem;
+}
+
+.form-field label {
+    margin-bottom: 0.4rem;
+
+    color: var(--text-muted);
+
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+
+    background-color: var(--white);
+    color: var(--text-dark);
+
+    border: 2px solid transparent;
+    border-radius: 7px;
+    outline: none;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.form-field input {
+    min-height: 50px;
+}
+
+.form-field textarea {
+    min-height: 170px;
+    resize: vertical;
+    text-align: left;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: rgba(31, 31, 31, 0.55);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: #8fc9d8;
+    box-shadow: 0 0 0 3px rgba(143, 201, 216, 0.2);
+}
+
+button {
+    width: 100%;
+    min-height: 52px;
+
+    background-color: transparent;
+    color: var(--white);
+
+    border: 2px solid var(--white);
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease;
+}
+
+button:hover {
+    background-color: var(--white);
+    color: var(--blue-dark);
+}
+
+/* ---------------------------------------------------------
+   FOOTER
+   --------------------------------------------------------- */
+
+#footer {
+    padding: 2.5rem var(--side-padding);
+    background-color: var(--blue-deep);
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    text-align: center;
+}
+
+.footer-inner p {
+    max-width: 600px;
+    margin: 0;
+
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.footer-inner img {
+    width: min(150px, 40vw);
+    height: auto;
+}
+
+.footer-inner a {
+    color: var(--white);
+
+    font-family: "Quicksand", sans-serif;
+    font-size: 0.75rem;
+    text-decoration: none;
+}
+
+.footer-inner a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 991px) {
+    .hero {
+        min-height: 15vh;
+    }
+
+    .bio-layout {
+        grid-template-columns:
+            minmax(200px, 0.7fr)
+            minmax(0, 1.3fr);
+    }
+
+    .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 767px) {
+    body {
+        font-size: 17px;
+    }
+
+    .hero {
+        min-height: 15vh;
+        padding-top: 6rem;
+    }
+
+    .hero-socials {
+        top: 1.25rem;
+        right: var(--side-padding);
+    }
+
+    .hero-socials a {
+        width: 42px;
+        height: 42px;
+    }
+
+    .hero-socials i {
+        font-size: 1.15rem;
+    }
+
+    .hero-intro {
+        font-size: 0.72rem;
+        text-align: center;
+    }
+
+    /* BIO */
+
+    .bio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .bio-image {
+        position: static;
+
+        width: min(100%, 500px);
+        margin-inline: auto;
+    }
+
+    .bio-content {
+        padding: 1.25rem;
+    }
+
+    .bio-content p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* MUSIC */
+
+    .music-grid {
+        display: none;
+    }
+
+    /* CONTACT */
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-box {
+        padding: 1.25rem;
+    }
+}
+
+/* ---------------------------------------------------------
+   SMALL PHONES
+   --------------------------------------------------------- */
+
+@media (max-width: 480px) {
+    .section {
+        padding-block: 3.5rem;
+    }
+
+    .hero {
+        min-height: 15vh;
+        padding-inline: 1rem;
+    }
+
+    .section-heading {
+        margin-bottom: 2rem;
+    }
+
+    .section-heading h1{
+        font-size: 2.25rem;
+    }
+
+    .contact-box {
+        padding: 1rem;
+    }
+
+    #footer {
+        padding: 2rem 1rem;
+    }
+}
 
 
 
